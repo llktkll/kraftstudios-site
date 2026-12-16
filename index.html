@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Shopping Readiness for Shopify stores | KraftStudios</title>
+<meta name="description" content="Fixed-price audit and done-for-you fixes that make your product data and store policies complete, structured and answerable for AI shopping assistants.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* Tokens: docs/specs/visual-spec.md §2. Contrast values audited there. */
+:root{
+  --c-paper:#FBF8F3; --c-surface:#FFFFFF; --c-tint:#F3E8DA; --c-ink:#1E1B18; --c-muted:#5A544D;
+  --c-kraft:#8A4513; --c-kraft-strong:#6E360D; --c-band:#221E2B; --c-on-band:#FBF8F3; --c-on-band-muted:#CFC8D6;
+  --c-on-band-accent:#F2B783; --c-focus:#1F4FD1; --c-line:#DDD3C7; --c-line-strong:#8A7F73;
+  --f-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --fs-0:.875rem; --fs-1:1.0625rem; --fs-2:1.25rem; --fs-3:clamp(1.375rem,1.1rem + 1vw,1.625rem);
+  --fs-4:clamp(1.75rem,1.3rem + 1.8vw,2.25rem); --fs-5:clamp(2.125rem,1.4rem + 3vw,3.25rem);
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --r-1:4px; --r-2:10px; --w-text:42rem; --w-page:72rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font:400 var(--fs-1)/1.6 var(--f-sans);overflow-wrap:break-word}
+h1,h2,h3{line-height:1.2;margin:0 0 var(--s-4);font-weight:700;letter-spacing:-.01em}
+h1{font-size:var(--fs-5);letter-spacing:-.02em}
+h2{font-size:var(--fs-4)}
+h3{font-size:var(--fs-2)}
+p,ul,ol,dl{margin:0 0 var(--s-4)}
+ul,ol{padding-left:1.25rem}
+li+li{margin-top:var(--s-2)}
+a{color:var(--c-kraft);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--c-kraft-strong);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--c-focus);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--c-tint);padding:.1em .35em;border-radius:var(--r-1)}
+.wrap{max-width:var(--w-page);margin:0 auto;padding:0 var(--s-5)}
+.measure{max-width:var(--w-text)}
+.skip{position:absolute;left:var(--s-4);top:-10rem;z-index:10;background:var(--c-surface);color:var(--c-ink);padding:var(--s-3) var(--s-4);border:2px solid var(--c-ink);border-radius:var(--r-1);font-weight:600}
+.skip:focus{top:var(--s-4)}
+/* Header */
+.site-header{border-bottom:1px solid var(--c-line)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3) var(--s-5);padding-top:var(--s-4);padding-bottom:var(--s-4)}
+.brand{display:inline-flex;align-items:center;gap:var(--s-2);color:var(--c-ink);text-decoration:none;font-weight:800;font-size:var(--fs-2);letter-spacing:-.01em;min-height:44px}
+.brand:hover{color:var(--c-ink)}
+.brand svg{flex:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);list-style:none;margin:0;padding:0}
+.nav li+li{margin-top:0}
+.nav a{display:inline-block;padding:var(--s-2) var(--s-1);color:var(--c-ink);text-decoration:none;font-size:var(--fs-0);font-weight:600}
+.nav a:hover{color:var(--c-kraft);text-decoration:underline}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:var(--s-3) var(--s-5);border-radius:var(--r-2);font-weight:700;text-decoration:none;border:2px solid var(--c-kraft);line-height:1.2}
+.btn-primary{background:var(--c-kraft);color:#fff}
+.btn-primary:hover{background:var(--c-kraft-strong);border-color:var(--c-kraft-strong);color:#fff;text-decoration:none}
+.btn-secondary{background:transparent;color:var(--c-kraft)}
+.btn-secondary:hover{background:var(--c-tint);color:var(--c-kraft-strong)}
+.btn-sm{min-height:40px;padding:var(--s-2) var(--s-4);font-size:var(--fs-0)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-5)}
+/* Sections */
+section{padding:var(--s-8) 0;scroll-margin-top:var(--s-4)}
+.band-tint{background:var(--c-tint)}
+.band-dark{background:var(--c-band);color:var(--c-on-band)}
+.band-dark a{color:var(--c-on-band-accent)}
+.band-dark .btn-primary,.band-dark .btn-primary:hover{color:#fff}
+.band-dark :focus-visible{outline-color:var(--c-on-band-accent)}
+.eyebrow{display:block;font-size:var(--fs-0);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-kraft);margin-bottom:var(--s-3)}
+.band-dark .eyebrow{color:var(--c-on-band-accent)}
+.lead{font-size:var(--fs-2);line-height:1.5;color:var(--c-muted)}
+.band-dark .lead,.band-dark .muted{color:var(--c-on-band-muted)}
+.muted{color:var(--c-muted)}
+.flush{margin:0}
+.small{font-size:var(--fs-0)}
+.hero{padding:var(--s-8) 0 var(--s-8)}
+.hero h1{max-width:20ch}
+.hero .note{margin-top:var(--s-5);font-size:var(--fs-0);color:var(--c-muted)}
+/* Grids + cards */
+.grid{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-5)}
+.card h3{margin-bottom:var(--s-2)}
+.card p:last-child,.card ul:last-child,.card dl:last-child{margin-bottom:0}
+.stat{font-size:var(--fs-4);font-weight:800;line-height:1;color:var(--c-kraft);margin-bottom:var(--s-2)}
+.source{font-size:var(--fs-0);color:var(--c-muted);margin-top:var(--s-5)}
+/* Steps */
+.steps{list-style:none;padding:0;counter-reset:step;display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.steps li{counter-increment:step;margin:0;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-5)}
+.steps li::before{content:counter(step);display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--c-band);color:var(--c-on-band);font-weight:800;margin-bottom:var(--s-3)}
+.steps h3{margin-bottom:var(--s-2)}
+.steps p{margin:0}
+/* Check groups */
+.groups{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.group-pts{display:inline-block;font-size:var(--fs-0);font-weight:700;color:var(--c-muted);margin-bottom:var(--s-2)}
+.groups ul{font-size:var(--fs-0);padding-left:1rem}
+/* Fix list */
+.fixlist{display:grid;gap:var(--s-4) var(--s-6);grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));list-style:none;padding:0}
+.fixlist li{margin:0;padding-left:var(--s-4);border-left:3px solid var(--c-kraft)}
+.fixlist strong{display:block}
+/* Pricing */
+.tiers{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));align-items:start}
+.tier{display:flex;flex-direction:column;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-5)}
+.tier-featured{border:2px solid var(--c-kraft)}
+.tier .tag{align-self:flex-start;font-size:var(--fs-0);font-weight:700;color:var(--c-kraft);background:var(--c-tint);padding:var(--s-1) var(--s-3);border-radius:999px;margin-bottom:var(--s-3)}
+.price{font-size:var(--fs-4);font-weight:800;line-height:1.1;margin-bottom:var(--s-4)}
+.price span{display:block;font-size:var(--fs-0);font-weight:600;color:var(--c-muted);margin-top:var(--s-1)}
+.facts{display:grid;grid-template-columns:1fr;gap:var(--s-1);font-size:var(--fs-0);border-top:1px solid var(--c-line);padding-top:var(--s-4)}
+.facts dt{font-weight:700}
+.facts dd{margin:0 0 var(--s-3)}
+.tier h4{font-size:var(--fs-1);margin:var(--s-2) 0 var(--s-2)}
+.tier ul{font-size:var(--fs-0)}
+.tier .btn{margin-top:auto}
+.terms{margin-top:var(--s-6)}
+.terms ul{font-size:var(--fs-0)}
+/* Demo placeholder */
+.placeholder-flag{display:flex;gap:var(--s-3);align-items:flex-start;background:var(--c-surface);border:2px dashed var(--c-line-strong);border-radius:var(--r-2);padding:var(--s-4) var(--s-5);margin-bottom:var(--s-5)}
+.placeholder-flag strong{white-space:nowrap}
+.ba{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.ba-panel{border:2px dashed var(--c-line-strong);border-radius:var(--r-2);padding:var(--s-5);background:var(--c-paper)}
+.ba-panel h3{font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.06em;color:var(--c-muted)}
+.ba-score{font-size:var(--fs-4);font-weight:800;color:var(--c-muted);margin-bottom:var(--s-3)}
+/* Guarantee */
+.guarantee blockquote{margin:0 0 var(--s-5);padding:var(--s-5) var(--s-6);border-left:6px solid var(--c-on-band-accent);background:rgba(255,255,255,.06);border-radius:0 var(--r-2) var(--r-2) 0;font-size:var(--fs-2);line-height:1.5}
+.guarantee blockquote p{margin:0}
+/* FAQ */
+.faq details{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);margin-bottom:var(--s-3)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s-4);align-items:center;min-height:48px;padding:var(--s-3) var(--s-5);font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.5rem;line-height:1;color:var(--c-kraft)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq .answer{padding:0 var(--s-5) var(--s-4)}
+.faq .answer p:last-child{margin-bottom:0}
+/* Scanner note + CTA */
+pre{font-family:var(--f-mono);font-size:var(--fs-0);background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-2);padding:var(--s-4);white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:inherit}
+.cta{text-align:left}
+.cta .actions+p{margin-top:var(--s-4)}
+.cta .email{font-family:var(--f-mono);font-size:var(--fs-0)}
+/* Footer */
+.site-footer{padding:var(--s-7) 0;font-size:var(--fs-0);color:var(--c-muted);border-top:1px solid var(--c-line)}
+.site-footer .grid{gap:var(--s-5)}
+.site-footer h2{font-size:var(--fs-1);color:var(--c-ink);margin-bottom:var(--s-2)}
+.site-footer p{margin-bottom:var(--s-2)}
+.affiliation{margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid var(--c-line)}
+@media (max-width:40rem){
+  section,.hero{padding:var(--s-7) 0}
+  .wrap{padding:0 var(--s-4)}
+  .guarantee blockquote{padding:var(--s-4)}
+  .placeholder-flag{flex-direction:column}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.nav a,a{transition:background-color .15s ease,color .15s ease}
+}
+@media (forced-colors:active){
+  .btn,.card,.tier,.steps li,.faq details,.ba-panel,.placeholder-flag{border:1px solid CanvasText}
+  :focus-visible{outline-color:Highlight}
+}
+@media print{
+  .skip,.nav,.actions,.btn{display:none}
+  .band-dark,.band-tint{background:none;color:#000}
+  .band-dark .lead,.band-dark .muted,.band-dark .eyebrow{color:#000}
+  .faq details>.answer{display:block}
+  section{padding:var(--s-5) 0;break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="KraftStudios, back to top">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="2" y="2" width="24" height="24" rx="6" fill="#8A4513"/><path d="M9 7v14M9 14l9-7M12 12l7 9" stroke="#FBF8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>KraftStudios</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#checks">What we check</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <span class="eyebrow">AI Shopping Readiness for Shopify stores</span>
+    <h1 id="hero-title">Get your product data ready for AI shopping assistants.</h1>
+    <p class="lead measure">Shopify already sends your products to AI shopping assistants. We make sure your product data and store policies are complete, structured and answerable, so those assistants can describe, compare and recommend your products correctly.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:kraftstudios.contact@gmail.com">Book an audit</a>
+      <a class="btn btn-secondary" href="#pricing">See fixed prices</a>
+    </div>
+    <p class="note">Fixed prices from $250. Audit uses public pages only. For DTC brands on Shopify with 100 to 2,000 products.</p>
+  </div>
+</section>
+
+<section class="band-tint" id="problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <span class="eyebrow">The problem</span>
+    <h2 id="problem-title" class="measure">Your products are already in AI shopping. The data behind them often isn't ready.</h2>
+    <p class="measure">For eligible stores, Shopify shares your catalogue with AI shopping assistants. When a shopper asks "what is it made of?", "what does shipping cost?" or "can I return it?", the assistant can only answer from the data your store provides. Thin product attributes, missing identifiers, prose-only policies and old robots.txt rules leave those questions unanswered.</p>
+    <div class="grid">
+      <div class="card">
+        <p class="stat">51 of 122</p>
+        <p>stores blocked their policy pages from crawlers in robots.txt.</p>
+      </div>
+      <div class="card">
+        <p class="stat">0 of 88</p>
+        <p>stores had a shipping cost an AI agent could answer.</p>
+      </div>
+      <div class="card">
+        <p class="stat">7%</p>
+        <p>of product pages stated the return window in structured form.</p>
+      </div>
+    </div>
+    <p class="source">Source: Search Engine Journal test of 122 Shopify stores, October 2026.</p>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 id="how-title">Four steps, fixed price, no surprises</h2>
+    <ol class="steps">
+      <li><h3>Audit</h3><p>We scan your public store and send a report with your score, the 5 highest-impact fixes and a fixed-price fix list. 3 business days, no store access needed.</p></li>
+      <li><h3>You approve</h3><p>You choose what we fix. For catalogue changes you approve a change sheet before we write anything back.</p></li>
+      <li><h3>We fix</h3><p>We work on a duplicate of your live theme first, keep a backup export of every product we change, and publish with your OK.</p></li>
+      <li><h3>We prove it</h3><p>We re-scan your store. Your before/after report shows every item on the agreed fix list passing.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band-tint" id="checks" aria-labelledby="checks-title">
+  <div class="wrap">
+    <span class="eyebrow">What we check</span>
+    <h2 id="checks-title">25 checks in 5 groups, scored 0 to 100</h2>
+    <p class="measure">Every audit uses the same checks, so your before and after scores are directly comparable.</p>
+    <div class="groups">
+      <div class="card"><h3>Crawl access</h3><span class="group-pts">15 points</span><ul><li>AI search crawlers can reach product pages</li><li>Policy pages not blocked</li><li>Sitemap lists your products</li></ul></div>
+      <div class="card"><h3>Structured data</h3><span class="group-pts">30 points</span><ul><li>Product markup on product pages</li><li>Price, currency and stock per offer</li><li>Brand, GTIN, MPN or SKU</li><li>Variants, returns and shipping</li></ul></div>
+      <div class="card"><h3>Catalogue quality</h3><span class="group-pts">30 points</span><ul><li>Clear, unique titles</li><li>Real descriptions, not boilerplate</li><li>Product type, vendor, tags</li><li>Images with alt text, variant SKUs, option names</li></ul></div>
+      <div class="card"><h3>Policies</h3><span class="group-pts">15 points</span><ul><li>Refund, shipping, privacy and terms pages</li><li>Return window in days</li><li>Shipping cost and delivery time</li><li>Contact details</li></ul></div>
+      <div class="card"><h3>Agent files</h3><span class="group-pts">10 points</span><ul><li>Customised agents.md</li><li>Commerce protocol file</li><li>Product meta descriptions</li><li>llms.txt (low weight)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="fix" aria-labelledby="fix-title">
+  <div class="wrap">
+    <span class="eyebrow">What we fix</span>
+    <h2 id="fix-title">Done-for-you changes in your store</h2>
+    <p class="measure">On the Fix and Fix + Feeds tiers we make these changes for you. All copy is drafted from your existing data and facts you supply; nothing is invented.</p>
+    <ul class="fixlist">
+      <li><strong>Structured data</strong>Product and offer markup with live price, stock and currency per variant, brand, SKU, GTIN where you have valid barcodes, return policy and shipping details. Rollback steps documented.</li>
+      <li><strong>Catalogue clean-up</strong>Titles, product type and category, vendor, variant option names, image alt text and missing descriptions, after you approve a change sheet.</li>
+      <li><strong>Attributes</strong>Typed metafields such as material, dimensions, care, country of origin and warranty, filled from your data and mapped for AI channels.</li>
+      <li><strong>Policies made answerable</strong>Return window in days, shipping costs and times, cancellation terms. We draft missing wording for you to approve; we are not lawyers and you own the final policy text.</li>
+      <li><strong>Crawl access</strong>robots.txt that lets AI search and shopping crawlers reach products and policies. You choose separately whether to allow AI training crawlers.</li>
+      <li><strong>Agent files and eligibility</strong>A customised agents.md with accurate brand, policy and contact facts, plus product-level eligibility blockers we can fix.</li>
+      <li><strong>Feeds (Fix + Feeds)</strong>Google Merchant Center, a ChatGPT product feed via OpenAI Business Hub (US) where you want one, Microsoft and Perplexity status checks, and a 30-day re-scan.</li>
+      <li><strong>Proof and handover</strong>A before/after report and a handover note: what changed, where, and how to keep it right when you add products.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band-tint" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <span class="eyebrow">Pricing</span>
+    <h2 id="pricing-title">Three fixed-price tiers</h2>
+    <p class="measure">Prices in USD for US clients and EUR for EU clients.</p>
+    <div class="tiers">
+
+      <article class="tier" aria-labelledby="tier-audit">
+        <h3 id="tier-audit">Audit</h3>
+        <p class="price">$250<span>€250</span></p>
+        <dl class="facts">
+          <dt>Price (USD)</dt><dd>$250</dd>
+          <dt>Price (EUR)</dt><dd>€250</dd>
+          <dt>Turnaround</dt><dd>3 business days from payment</dd>
+          <dt>Access needed</dt><dd>None (public pages only)</dd>
+          <dt>Credit</dt><dd>Full $250 credited to Fix or Fix + Feeds if ordered within 30 days</dd>
+        </dl>
+        <h4>Includes</h4>
+        <ul>
+          <li>Readiness scan: score 0-100 across 25 checks in 5 groups</li>
+          <li>Client report (HTML + PDF): score, the 5 highest-impact fixes, per-check evidence, what each fix involves</li>
+          <li>Fixed-price fix list with tier recommendation</li>
+          <li>20-minute walkthrough call or recorded video (your choice)</li>
+        </ul>
+        <p class="small muted">Not included: any change to the store.</p>
+        <a class="btn btn-secondary" href="mailto:kraftstudios.contact@gmail.com">Book an audit</a>
+      </article>
+
+      <article class="tier tier-featured" aria-labelledby="tier-fix">
+        <span class="tag">Done for you</span>
+        <h3 id="tier-fix">Fix</h3>
+        <p class="price">$750 / $1,250<span>€750 / €1,250</span></p>
+        <dl class="facts">
+          <dt>Price (USD)</dt><dd>$750 (up to 250 products) / $1,250 (251-2,000 products)</dd>
+          <dt>Price (EUR)</dt><dd>€750 / €1,250</dd>
+          <dt>Turnaround</dt><dd>7 business days from access + approved fix list</dd>
+          <dt>Access needed</dt><dd>Shopify collaborator access (limited permissions)</dd>
+        </dl>
+        <h4>Includes</h4>
+        <ul>
+          <li>Everything in Audit</li>
+          <li>Structured data, catalogue clean-up, attributes, answerable policies, crawl access, agent files, eligibility check</li>
+          <li>Before/after report and handover note</li>
+        </ul>
+        <p class="small muted">Fix scope cap: up to 30 product descriptions fully rewritten on the $750 tier, up to 150 on the $1,250 tier; remaining products get title, attribute and alt-text fixes. More rewrites: $3 per product.</p>
+        <a class="btn btn-primary" href="mailto:kraftstudios.contact@gmail.com">Book an audit</a>
+      </article>
+
+      <article class="tier" aria-labelledby="tier-feeds">
+        <h3 id="tier-feeds">Fix + Feeds</h3>
+        <p class="price">$2,000<span>€2,000</span></p>
+        <dl class="facts">
+          <dt>Price (USD)</dt><dd>$2,000 (up to 2,000 products)</dd>
+          <dt>Price (EUR)</dt><dd>€2,000</dd>
+          <dt>Turnaround</dt><dd>10 business days from access + approved fix list</dd>
+          <dt>Access needed</dt><dd>Same + owner access/invites to Google Merchant Center and OpenAI Business Hub (US)</dd>
+        </dl>
+        <h4>Includes</h4>
+        <ul>
+          <li>Everything in Fix</li>
+          <li>Google Merchant Center: connect or audit the feed, fix disapprovals, set return and shipping policies</li>
+          <li>ChatGPT (OpenAI Business Hub, US): claim the business, prepare and upload a product feed where you want one</li>
+          <li>Microsoft and Perplexity: check enrolment status and merchant application</li>
+          <li>Feed upkeep guide and 30-day re-scan with a short follow-up report</li>
+        </ul>
+        <p class="small muted">You own and verify all accounts; we never own client accounts.</p>
+        <a class="btn btn-secondary" href="mailto:kraftstudios.contact@gmail.com">Book an audit</a>
+      </article>
+    </div>
+
+    <div class="terms measure">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Product count = active products published to the Online Store. Over 2,000 products: custom quote.</li>
+        <li>Prices exclude VAT/sales tax where applicable.</li>
+        <li>Audit: 100% upfront, by card or payment link. Work starts on payment.</li>
+        <li>Fix and Fix + Feeds: 50% on order (net of any Audit credit), 50% on delivery of the before/after report, due within 7 days.</li>
+        <li>Not included (all tiers): ads, SEO for Google web search, theme redesign, new apps or paid app subscriptions, product photography, buying GTIN/barcodes, translations, legal advice or legally binding policy text, ongoing maintenance (available later as a monthly plan), and any guarantee of placement, traffic or sales.</li>
+        <li>Late access: turnaround clock starts when we have access and the approved fix list. If the client doesn't provide access within 30 days of ordering, we may close the order and refund the unused 50% minus work already done.</li>
+        <li>Cancellation: before work starts, full refund; after, refund for undone items.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <span class="eyebrow">Demo</span>
+    <h2 id="demo-title">Before and after on our demo store</h2>
+    <div class="placeholder-flag" role="note">
+      <strong>Coming soon</strong>
+      <p class="small flush">Demo results are not published yet. This section will show real before/after reports from a KraftStudios development store once it has been scanned and fixed. No scores are shown until then.</p>
+    </div>
+    <p class="measure">The demo store is our own development store filled with made-up products that have the gaps we see most often. It is not a real brand.</p>
+    <div class="ba">
+      <div class="ba-panel">
+        <h3>Before</h3>
+        <p class="ba-score">Score pending</p>
+        <p class="small muted">Will show: readiness score, the 5 highest-impact fixes, and failing checks with evidence.</p>
+      </div>
+      <div class="ba-panel">
+        <h3>After</h3>
+        <p class="ba-score">Score pending</p>
+        <p class="small muted">Will show: re-scan score, checks now passing, and a sample product before and after (title, attributes, structured data).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-dark guarantee" id="guarantee" aria-labelledby="guarantee-title">
+  <div class="wrap">
+    <span class="eyebrow">Our guarantee</span>
+    <h2 id="guarantee-title">We guarantee the work, not the algorithm</h2>
+    <blockquote id="guarantee-text" class="measure">
+      <p>We guarantee the work, not the algorithm. Every item on the fix list you approve will be completed and will pass on our re-scan. If any item doesn't, we fix it at no charge within 5 business days, and if we still can't, we refund the price of that item. No one controls how ChatGPT, Google, Microsoft, Perplexity or any other AI assistant ranks or recommends products, so we do not promise rankings, placement, traffic or sales.</p>
+    </blockquote>
+    <p class="measure">Audit: if the report doesn't give you at least 5 concrete fixes, we refund the $250.</p>
+    <h3 id="data">Data and access</h3>
+    <p class="measure muted">We scan only public pages for audits. For fixes, we ask for the minimum collaborator permissions, work on a duplicate theme first, keep a backup export of every product we change, and remove our access when the job is done. We don't store customer or order data.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap"><div class="measure">
+    <span class="eyebrow">FAQ</span>
+    <h2 id="faq-title">Questions store owners ask</h2>
+
+    <details>
+      <summary>Can you promise AI assistants will recommend my products?</summary>
+      <div class="answer"><p>No one can promise that. AI assistants decide what to show. What we can do is make your product data and policies complete and answerable, so assistants have accurate facts to work with. We do not promise placement, traffic or sales.</p></div>
+    </details>
+    <details>
+      <summary>Do you need access to my store for the audit?</summary>
+      <div class="answer"><p>No. The audit reads public pages only. For Fix and Fix + Feeds we ask for Shopify collaborator access with limited permissions and remove our access when the job is done.</p></div>
+    </details>
+    <details>
+      <summary>Will you change my live theme?</summary>
+      <div class="answer"><p>Not directly. We install changes on a duplicate of your live theme, validate them, and publish only with your OK. Rollback steps are documented.</p></div>
+    </details>
+    <details>
+      <summary>Will you rewrite my product descriptions?</summary>
+      <div class="answer"><p>Missing or weak descriptions are rewritten from your existing data and facts you supply; nothing is invented. You approve a change sheet before we write anything back. The $750 tier includes up to 30 full rewrites and the $1,250 tier up to 150; more rewrites are $3 per product.</p></div>
+    </details>
+    <details>
+      <summary>Do you write my store policies?</summary>
+      <div class="answer"><p>We check your refund, shipping, privacy and terms pages and draft missing wording for you to approve. We are not lawyers; you own the final policy text.</p></div>
+    </details>
+    <details>
+      <summary>We sell in the EU. Is this useful for us?</summary>
+      <div class="answer"><p>AI-assistant checkout through Shopify is currently US-focused. For EU brands the value is US sales, AI search visibility, and being ready when rollout widens. EU clients are invoiced in EUR.</p></div>
+    </details>
+    <details>
+      <summary>What if I have more than 2,000 products?</summary>
+      <div class="answer"><p>We'll send a custom quote. Product count = active products published to the Online Store.</p></div>
+    </details>
+    <details>
+      <summary>When does the turnaround clock start?</summary>
+      <div class="answer"><p>Audit: when you pay. Fix and Fix + Feeds: when we have access and the approved fix list. If access isn't provided within 30 days of ordering, we may close the order and refund the unused 50% minus work already done.</p></div>
+    </details>
+    <details>
+      <summary>Can I cancel?</summary>
+      <div class="answer"><p>Yes. Before work starts, you get a full refund; after, a refund for undone items.</p></div>
+    </details>
+    <details>
+      <summary>Who owns the Merchant Center and ChatGPT accounts?</summary>
+      <div class="answer"><p>You do. You must own and verify all accounts; we never own client accounts. Availability of checkout inside AI assistants depends on the platforms and is currently mainly US.</p></div>
+    </details>
+    <details>
+      <summary>Are you part of Shopify?</summary>
+      <div class="answer"><p>No. KraftStudios is an independent studio. We work on Shopify stores, but we are not affiliated with or endorsed by Shopify or any AI platform.</p></div>
+    </details>
+  </div></div>
+</section>
+
+<section class="band-tint" id="scanner" aria-labelledby="scanner-title">
+  <div class="wrap"><div class="measure">
+    <span class="eyebrow">For site owners</span>
+    <h2 id="scanner-title">About our readiness scanner</h2>
+    <p>If you saw <code>KraftStudios-ReadinessScanner</code> in your logs, that is us. It reads public pages only (robots.txt, sitemap, product data, policy pages and a sample of product pages), makes about one request per second, and follows your robots.txt. It never logs in, submits forms or touches carts or checkout.</p>
+    <p>To stop it, add this to your robots.txt:</p>
+<pre><code>User-agent: KraftStudios-ReadinessScanner
+Disallow: /</code></pre>
+    <p>Questions: <a href="mailto:kraftstudios.contact@gmail.com">kraftstudios.contact@gmail.com</a></p>
+  </div></div>
+</section>
+
+<section class="band-dark cta" id="contact" aria-labelledby="contact-title">
+  <div class="wrap"><div class="measure">
+    <h2 id="contact-title">Start with a $250 audit</h2>
+    <p class="lead">Report in 3 business days from payment. If it doesn't give you at least 5 concrete fixes, we refund the $250.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:kraftstudios.contact@gmail.com">Book an audit</a>
+    </div>
+    <p class="muted small">Or email us at <a class="email" href="mailto:kraftstudios.contact@gmail.com">kraftstudios.contact@gmail.com</a> with your store URL.</p>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>KraftStudios</h2>
+      </div>
+      <div id="privacy">
+        <h2>Privacy</h2>
+        <p>This page sets no cookies and loads no analytics, trackers, third-party scripts or fonts. If you email us, we use your message only to reply and to deliver work you order.</p>
+      </div>
+    </div>
+    <p class="affiliation">KraftStudios is an independent studio, not affiliated with or endorsed by Shopify, OpenAI, Google, Microsoft or Perplexity.</p>
+    <p>&copy; 2026 KraftStudios</p>
+  </div>
+</footer>
+</body>
+</html>
