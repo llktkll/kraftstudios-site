@@ -117,9 +117,10 @@ section{padding:var(--s-8) 0;scroll-margin-top:var(--s-4)}
 .placeholder-flag{display:flex;gap:var(--s-3);align-items:flex-start;background:var(--c-surface);border:2px dashed var(--c-line-strong);border-radius:var(--r-2);padding:var(--s-4) var(--s-5);margin-bottom:var(--s-5)}
 .placeholder-flag strong{white-space:nowrap}
 .ba{display:grid;gap:var(--s-5);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
-.ba-panel{border:2px dashed var(--c-line-strong);border-radius:var(--r-2);padding:var(--s-5);background:var(--c-paper)}
+.ba-panel{border:2px solid var(--c-line-strong);border-radius:var(--r-2);padding:var(--s-5);background:var(--c-paper)}
 .ba-panel h3{font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.06em;color:var(--c-muted)}
-.ba-score{font-size:var(--fs-4);font-weight:800;color:var(--c-muted);margin-bottom:var(--s-3)}
+.ba + p{margin-top:var(--s-4)}
+.ba-score{font-size:var(--fs-4);font-weight:800;color:var(--c-ink);margin-bottom:var(--s-3)}
 /* Guarantee */
 .guarantee blockquote{margin:0 0 var(--s-5);padding:var(--s-5) var(--s-6);border-left:6px solid var(--c-on-band-accent);background:rgba(255,255,255,.06);border-radius:0 var(--r-2) var(--r-2) 0;font-size:var(--fs-2);line-height:1.5}
 .guarantee blockquote p{margin:0}
@@ -359,24 +360,26 @@ pre code{background:none;padding:0;font-size:inherit}
 <section id="demo" aria-labelledby="demo-title">
   <div class="wrap">
     <span class="eyebrow">Demo</span>
-    <h2 id="demo-title">Before and after on our demo store</h2>
+    <h2 id="demo-title">Before and after on our sample store</h2>
     <div class="placeholder-flag" role="note">
-      <strong>Coming soon</strong>
-      <p class="small flush">Demo results are not published yet. This section will show real before/after reports from a KraftStudios development store once it has been scanned and fixed. No scores are shown until then.</p>
+      <strong>Sample store</strong>
+      <p class="small flush">These results come from a sample store we built ourselves: 120 made-up products from three invented brands, with the data gaps our research found most often. It is not a client, not a real brand and not a live shop. We generated its storefront pages from that data, scanned them with the same scanner we use for audits, fixed the data with our playbook using only the sample store's own fact sheet, and scanned again.</p>
     </div>
-    <p class="measure">The demo store is our own development store filled with made-up products that have the gaps we see most often. It is not a real brand.</p>
     <div class="ba">
       <div class="ba-panel">
         <h3>Before</h3>
-        <p class="ba-score">Score pending</p>
-        <p class="small muted">Will show: readiness score, the 5 highest-impact fixes, and failing checks with evidence.</p>
+        <p class="ba-score">70<span class="small muted"> / 100</span></p>
+        <p class="small">6 of 25 checks passed. Policy pages were closed to AI crawlers, so the 4 policy checks could not run and the score covers the other 21.</p>
+        <p class="small muted">Top 5 fixes: return and shipping terms in structured data; open policy pages to AI crawlers; GTIN or MPN on every variant; real product descriptions; a store-specific agents.md file.</p>
       </div>
       <div class="ba-panel">
         <h3>After</h3>
-        <p class="ba-score">Score pending</p>
-        <p class="small muted">Will show: re-scan score, checks now passing, and a sample product before and after (title, attributes, structured data).</p>
+        <p class="ba-score">96<span class="small muted"> / 100</span></p>
+        <p class="small">23 of 25 checks pass. Still open: our scanner can't confirm that agents.md is customised, and the store has no commerce protocol file (/.well-known/ucp) yet.</p>
+        <p class="small muted">Sample product, Organic Cotton Tee, Harbour Edition: before, its title copied another product, the description said "Description coming soon", and it had no tags, search description, SKUs or barcodes. After: its own title, a full description, tags, a search description, and a SKU and barcode for every size.</p>
       </div>
     </div>
+    <p class="small muted measure">Scores measure public data quality only. They don't predict rankings, placement, traffic or sales in any AI assistant.</p>
   </div>
 </section>
 
