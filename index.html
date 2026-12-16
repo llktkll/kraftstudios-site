@@ -103,7 +103,8 @@ section{padding:var(--s-8) 0;scroll-margin-top:var(--s-4)}
 .tier-featured{border:2px solid var(--c-kraft)}
 .tier .tag{align-self:flex-start;font-size:var(--fs-0);font-weight:700;color:var(--c-kraft);background:var(--c-tint);padding:var(--s-1) var(--s-3);border-radius:999px;margin-bottom:var(--s-3)}
 .price{font-size:var(--fs-4);font-weight:800;line-height:1.1;margin-bottom:var(--s-4)}
-.price span{display:block;font-size:var(--fs-0);font-weight:600;color:var(--c-muted);margin-top:var(--s-1)}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.price>span{display:block;font-size:var(--fs-0);font-weight:600;color:var(--c-muted);margin-top:var(--s-1)}
 .facts{display:grid;grid-template-columns:1fr;gap:var(--s-1);font-size:var(--fs-0);border-top:1px solid var(--c-line);padding-top:var(--s-4)}
 .facts dt{font-weight:700}
 .facts dd{margin:0 0 var(--s-3)}
@@ -279,7 +280,7 @@ pre code{background:none;padding:0;font-size:inherit}
 
       <article class="tier" aria-labelledby="tier-audit">
         <h3 id="tier-audit">Audit</h3>
-        <p class="price">$250<span>€250</span></p>
+        <p class="price">$250<span><span class="vh"> or </span>€250</span></p>
         <dl class="facts">
           <dt>Price (USD)</dt><dd>$250</dd>
           <dt>Price (EUR)</dt><dd>€250</dd>
@@ -301,7 +302,7 @@ pre code{background:none;padding:0;font-size:inherit}
       <article class="tier tier-featured" aria-labelledby="tier-fix">
         <span class="tag">Done for you</span>
         <h3 id="tier-fix">Fix</h3>
-        <p class="price">$750 / $1,250<span>€750 / €1,250</span></p>
+        <p class="price">$750 / $1,250<span><span class="vh"> or </span>€750 / €1,250</span></p>
         <dl class="facts">
           <dt>Price (USD)</dt><dd>$750 (up to 250 products) / $1,250 (251-2,000 products)</dd>
           <dt>Price (EUR)</dt><dd>€750 / €1,250</dd>
@@ -320,7 +321,7 @@ pre code{background:none;padding:0;font-size:inherit}
 
       <article class="tier" aria-labelledby="tier-feeds">
         <h3 id="tier-feeds">Fix + Feeds</h3>
-        <p class="price">$2,000<span>€2,000</span></p>
+        <p class="price">$2,000<span><span class="vh"> or </span>€2,000</span></p>
         <dl class="facts">
           <dt>Price (USD)</dt><dd>$2,000 (up to 2,000 products)</dd>
           <dt>Price (EUR)</dt><dd>€2,000</dd>
